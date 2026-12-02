@@ -302,6 +302,7 @@ fieldset.locked label:has(> input:not(:checked)) { opacity: .55; }
 .notepad label { margin-bottom: .3rem; font-weight: 600; }
 .notepad .is-invalid { border-color: var(--retry-text); }
 .notepad .invalid-feedback { color: var(--retry-text); font-size: .95rem; }
+.required-mark { color: var(--retry-text); font-weight: 700; }
 .notepad .action { margin-block: 1rem; }
 #questionList { padding-inline-start: 1.4rem; }
 #questionList li { padding: .55rem 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }

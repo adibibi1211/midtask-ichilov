@@ -255,9 +255,10 @@
               <div class="sheet-head d-flex flex-wrap align-items-center justify-content-between gap-2"><span>השאלות שלי לפגישה</span><span class="doc-tag">דף אישי</span></div>
               <form id="noteForm" novalidate>
                 <div class="row g-3">
+                  <p class="col-12 required-note m-0"><span class="required-mark" aria-hidden="true">*</span> שדה חובה</p>
                   <div class="col-md-6"><label for="gap">מה חסר לי? (לא חובה)</label><input class="form-control" id="gap" placeholder="למשל, מקום הפגישה"></div>
-                  <div class="col-md-6"><label for="recipient">למי אפנה?</label><select id="recipient" class="form-select" required aria-describedby="recipientError"><option value="">בחרו למי לפנות</option><option>למתאמת הניתוחים</option><option>לצוות המרפאה</option><option>לרופא או לרופאה</option><option>לצוות ההרדמה</option><option>ארצה לברר למי לפנות</option></select><div id="recipientError" class="invalid-feedback">בחרו למי תפנו את השאלה.</div></div>
-                  <div class="col-12"><label for="myQuestion">מה אשאל?</label><input required id="myQuestion" class="form-control" placeholder="למשל: לאיזה בניין ולאיזו קומה עליי להגיע?" aria-describedby="myQuestionError"><div id="myQuestionError" class="invalid-feedback">כתבו שאלה לפני ההוספה לרשימה.</div></div>
+                  <div class="col-md-6"><label for="recipient">למי אפנה? <span class="required-mark" aria-hidden="true">*</span></label><select id="recipient" class="form-select" required aria-describedby="recipientError"><option value="">בחרו למי לפנות</option><option>למתאמת הניתוחים</option><option>לצוות המרפאה</option><option>לרופא או לרופאה</option><option>לצוות ההרדמה</option><option>ארצה לברר למי לפנות</option></select><div id="recipientError" class="invalid-feedback">בחרו למי תפנו את השאלה.</div></div>
+                  <div class="col-12"><label for="myQuestion">מה אשאל? <span class="required-mark" aria-hidden="true">*</span></label><input required id="myQuestion" class="form-control" placeholder="למשל: לאיזה בניין ולאיזו קומה עליי להגיע?" aria-describedby="myQuestionError"><div id="myQuestionError" class="invalid-feedback">כתבו שאלה לפני ההוספה לרשימה.</div></div>
                 </div>
                 <button class="action" type="submit">הוספה לרשימה <span aria-hidden="true">＋</span></button>
               </form>
