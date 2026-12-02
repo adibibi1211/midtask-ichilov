@@ -22,6 +22,7 @@ document.addEventListener('DOMContentLoaded', initScorm);
 window.addEventListener('pagehide', closeScormSession);
 window.addEventListener('beforeunload', closeScormSession);
 
+// Close the LMS session once when the page is left (saves the time spent).
 function closeScormSession() {
     if (!isScormConnected) return false;
     isScormConnected = false; // guard against a second call (pagehide + beforeunload)
@@ -38,6 +39,7 @@ function closeScormSession() {
     }
 }
 
+// Connect to the LMS when the page loads, or run in standalone mode without it.
 function initScorm() {
     // Make sure the wrapper was loaded
     if (!window.pipwerks || !pipwerks.SCORM) {
@@ -149,6 +151,7 @@ function scormGet(field) {
     }
 }
 
+// Write one value to the LMS. Returns false when reporting is off or the call fails.
 function scormSet(field, value) {
     if (!isScormConnected || !canReport) return false;
     try {
@@ -161,6 +164,7 @@ function scormSet(field, value) {
     }
 }
 
+// After a failed save: stop all reporting and tell the learner.
 function stopReporting() {
     reportingFailed = true;
     canReport = false;
@@ -224,6 +228,7 @@ function restoreAttempt() {
     }
 }
 
+// Time of day as HH:MM:SS, the format SCORM 1.2 expects for interactions.
 function formatTimeOfDay(date) {
     return [date.getHours(), date.getMinutes(), date.getSeconds()]
         .map(n => String(n).padStart(2, '0')).join(':');
@@ -272,6 +277,7 @@ function recordHintOpened(index) {
     if (!(saveAttemptState() && scormSave())) stopReporting();
 }
 
+// Keep the first check of a question for scoring, save the answer and report it.
 function recordQuestionCheck(index, selected, correct) {
     if (isFinalized) return;
     if (firstResults[index] === null) {
@@ -308,10 +314,12 @@ function questionPoints(index) {
     const question = quizData.questions[index];
     return firstHints[index] ? question.hintPoints : question.points;
 }
+// Final score: the sum of the points of all questions.
 function calculateFinalScore() {
     return quizData.questions.reduce((sum, question, index) => sum + questionPoints(index), 0);
 }
 
+// Submit the unit once: send the score and status, then close the LMS session.
 function finalizeAndCloseLMSConnection() {
     if (isFinalized) {
         return submittedScore === null ? 'הלומדה כבר הוגשה בניסיון הזה. הציון אינו משתנה.' :

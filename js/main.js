@@ -4,6 +4,7 @@ function setPanelOpen(button, panel, isOpen) {
     panel.classList.toggle("d-none", !isOpen);
     button.setAttribute("aria-expanded", String(isOpen));
 }
+// Open or close the panel each time its button is clicked.
 function connectToggle(button, panel) {
     button.addEventListener("click", () => setPanelOpen(button, panel, panel.classList.contains("d-none")));
 }
@@ -19,6 +20,7 @@ mainNav.querySelectorAll("a").forEach(link => link.addEventListener("click", () 
 
 // Keep the cover shortcuts and the document tabs on the same selected page.
 const documentTabs = Array.from(document.querySelectorAll(".file-tabs [role=tab]"));
+// Show the chosen document tab, hide the others and move the focus to it.
 function selectDocumentTab(tab) {
     for (const item of documentTabs) {
         const selected = item === tab;
@@ -58,12 +60,14 @@ document.querySelectorAll("[data-open]").forEach(function (button) {
 // Step 2: build the "who to ask" flip cards from contactsData (js/contacts-data.js).
 const contactCardsList = document.getElementById("contactCards");
 
+// Create an element with an optional class and plain text (no HTML).
 function createTextElement(tagName, className, text) {
     const element = document.createElement(tagName);
     if (className) element.className = className;
     element.textContent = text;
     return element;
 }
+// Create a decorative SVG icon from the sprite (hidden from screen readers).
 function createIcon(iconId) {
     const svgNamespace = "http://www.w3.org/2000/svg";
     const icon = document.createElementNS(svgNamespace, "svg");
@@ -150,9 +154,11 @@ const termPattern = new RegExp("(?<![א-ת])([הבלומשכ]{0,2}(?:" + allTerm
 const termSkip = "a, button, h1, h2, h3, legend, label, select, textarea, input, [role=tab], .modal, #noteForm, #questionList";
 let openTerm = null;
 
+// Close the term bubble that is open now, if there is one.
 function closeOpenTerm() {
     if (openTerm) bootstrap.Popover.getInstance(openTerm).hide();
 }
+// Turn a glossary word into a button that opens its explanation bubble.
 function createTermButton(word) {
     const term = glossaryTerms.find(item => item.forms.some(form => word.endsWith(form)));
     const button = createTextElement("button", "term", word);
@@ -272,11 +278,13 @@ const scorePoints = document.getElementById("scorePoints");
 quizData.questions.forEach(function (question, index) {
     scorePoints.appendChild(createTextElement("li", "", "שאלה " + (index + 1) + ": " + question.points + " נקודות (" + question.hintPoints + " עם רמז)"));
 });
+// Progress line above the question, e.g. "שאלה 1 מתוך 3 · 40 נקודות".
 function progressText(index) {
     return "שאלה " + (index + 1) + " מתוך " + questionSteps.length + " · " + quizData.questions[index].points + " נקודות";
 }
 questionProgressLabel.textContent = progressText(0);
 
+// Show the feedback of the current question and colour it by the result.
 function renderQuizFeedback() {
     const result = questionResults[currentQuestionIndex];
     closeOpenTerm();
@@ -370,6 +378,7 @@ const finishStatus = document.getElementById("finishStatus");
 const unitParts = Array.from(document.querySelectorAll("[data-step]"));
 const seenParts = new Set(); // filled by stepObserver below, while the learner scrolls
 
+// Ready to submit: all three questions checked and every part of the unit seen.
 function isUnitReady() {
     return firstResults.every(result => result !== null) && unitParts.every(part => seenParts.has(part));
 }
@@ -452,6 +461,7 @@ const questionInput = document.getElementById("myQuestion");
 const questionTopicInput = document.getElementById("gap");
 const questionRecipientSelect = document.getElementById("recipient");
 
+// Show the copy button only when the list has questions, and announce a status message.
 function updateQuestionListStatus(message) {
     copyQuestionsButton.hidden = questionList.children.length === 0;
     manualCopyField.hidden = true;
@@ -499,6 +509,7 @@ questionForm.addEventListener("submit", function (event) {
 questionInput.addEventListener("input", () => setFieldError(questionInput, false));
 questionRecipientSelect.addEventListener("change", () => setFieldError(questionRecipientSelect, false));
 
+// Turn the question list into plain text for copying (one block per question).
 function formatQuestionsForCopy(questionEntries) {
     const blocks = Array.from(questionEntries, function (item, index) {
         const lines = ["שאלה " + (index + 1)];
@@ -539,14 +550,17 @@ const markTextAreas = ".hero-copy, .section-intro, .resource-heading";
 const markGap = 70; // free space around text, so a mark stays clear of it even while moving on scroll
 let brandMarks = [];
 
+// A random number between min and max.
 function randomBetween(min, max) {
     return min + Math.random() * (max - min);
 }
+// True when two boxes are closer than markGap (used to keep marks away from text).
 function boxesTouch(a, b) {
     return a.left < b.right + markGap && a.right > b.left - markGap &&
         a.top < b.bottom + markGap && a.bottom > b.top - markGap;
 }
 
+// Place 1-3 faint Ichilov marks in each section, away from the text.
 function placeBrandMarks() {
     document.querySelectorAll(".brand-marks").forEach(function (container) {
         container.replaceChildren();
@@ -601,6 +615,7 @@ const scrollProgress = document.getElementById("scrollProgress");
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 let scrollFrameRequested = false;
 
+// On scroll: update the progress bar, the top-bar shadow and the moving marks.
 function updateScrollEffects() {
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
     scrollProgress.style.width = (maxScroll > 0 ? window.scrollY / maxScroll * 100 : 0) + "%";
@@ -647,6 +662,7 @@ const textSizeStatus = document.getElementById("textSizeStatus");
 const textSizeNames = { normal: "רגיל", large: "בינוני", xlarge: "גדול" };
 const textSizeStorageKey = "ichilovTextSize";
 
+// Apply the chosen text size, mark the pressed button and update the top-bar height.
 function applyTextSize(size, announce) {
     document.documentElement.classList.toggle("text-large", size === "large");
     document.documentElement.classList.toggle("text-xlarge", size === "xlarge");
@@ -671,6 +687,7 @@ tooltipButtons.forEach(function (element) {
     // After a click the name is no longer needed.
     element.addEventListener("click", () => bootstrap.Tooltip.getInstance(element).hide());
 });
+// Hide every top-bar name bubble.
 function hideAllTooltips() {
     tooltipButtons.forEach(element => bootstrap.Tooltip.getInstance(element).hide());
 }
