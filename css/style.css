@@ -75,7 +75,7 @@ h1, h2, h3 { font-weight: 700; letter-spacing: -.02em; }
 /* Header controls use px, so the header row keeps fitting on phones when the text is enlarged. */
 .logo { display: block; width: 64px; transition: width .3s ease; }
 .hospital-link { display: inline-flex; align-items: center; min-height: 44px; }
-.nav-button { min-width: 40px; min-height: 40px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 2rem; background: white; color: var(--navy); font-size: 16px; font-weight: 600; }
+.nav-button { min-width: 40px; min-height: 40px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 2rem; background: white; color: var(--navy); font-size: 1rem; font-weight: 600; }
 /* Round icon button in the top bar (the glossary). Its name appears in a tooltip. */
 .bar-button { display: inline-grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: white; color: var(--navy); }
 .bar-button .icon { width: 22px; height: 22px; }
@@ -93,9 +93,9 @@ html.text-large { font-size: 115%; }
 html.text-xlarge { font-size: 130%; }
 /* The three size buttons sit in one frame; each "א" is shown in the size it gives. */
 .text-size { display: inline-flex; gap: 2px; margin-inline-start: auto; padding: 3px; border: 1px solid var(--line); border-radius: 2rem; background: white; }
-.size-button { display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--navy); font-size: 14px; font-weight: 700; line-height: 1; }
-.size-button.size-large { font-size: 18px; }
-.size-button.size-xlarge { font-size: 23px; }
+.size-button { display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--navy); font-size: .875rem; font-weight: 700; line-height: 1; }
+.size-button.size-large { font-size: 1.125rem; }
+.size-button.size-xlarge { font-size: 1.4375rem; }
 /* The folder illustration gets taller with larger text, so its label stays inside. */
 html.text-large .folder { aspect-ratio: 1.05; }
 html.text-xlarge .folder { aspect-ratio: .9; }
